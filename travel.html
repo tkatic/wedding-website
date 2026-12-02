@@ -145,13 +145,15 @@
       margin-bottom: 72px;
     }
     .things-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
       gap: 2px;
       max-width: 1100px;
       margin: 0 auto;
     }
     .things-card {
+      flex: 0 0 calc((100% - 4px) / 3);
       position: relative;
       aspect-ratio: 3 / 4;
       overflow: hidden;
@@ -172,6 +174,11 @@
     .things-card:nth-child(1) .things-card-img { background-image: url('images/houston-zoo.jpg'); }
     .things-card:nth-child(2) .things-card-img { background-image: url('images/river-oaks-district.jpg'); }
     .things-card:nth-child(3) .things-card-img { background-image: url('images/bayou-bend-collection.jpg'); filter: brightness(0.6); }
+    .things-card:nth-child(4) .things-card-img { background-image: url('images/menil-collection.webp'); }
+    .things-card:nth-child(5) .things-card-img { background-image: url('images/mfa-houston.webp'); filter: brightness(0.6); }
+    .things-card:nth-child(6) .things-card-img { background-image: url('images/rice-university.jpg'); }
+    .things-card:nth-child(7) .things-card-img { background-image: url('images/hermann-park-commons.jpg'); background-position: center 30%; }
+    .things-card:nth-child(8) .things-card-img { background-image: url('images/old-town-spring.jpg'); }
     .things-card-content {
       position: absolute;
       bottom: 0;
@@ -228,8 +235,19 @@
       .where-to-stay .container { grid-template-columns: 1fr; gap: 40px; }
       .stay-img { display: none; }
       .things-to-do { padding: 80px 24px; }
-      .things-grid { grid-template-columns: 1fr; }
-      .things-card { aspect-ratio: 16 / 10; }
+      .things-card {
+        flex-basis: 100%;
+        aspect-ratio: auto;
+        min-height: 260px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+      }
+      .things-card-content {
+        position: relative;
+        padding-top: 80px;
+        background: linear-gradient(to top, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.4) 70%, transparent 100%);
+      }
       .venue-cta { padding: 64px 24px; }
     }
   </style>
@@ -284,16 +302,24 @@
             <p class="hotel-text">Luxurious boutique hotel adjacent to The Menil Collection, near Rice University and Hermann Park, and a 10 minute drive from our venue!</p>
           </div>
           <div class="hotel-item">
-            <p class="hotel-name"><a href="https://maps.google.com/?q=The+Chifley+Houston+Tapestry+Collection+by+Hilton" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">The Chifley Houston, Tapestry Collection by Hilton</a></p>
-            <p class="hotel-text">This modern Uptown Houston hotel is located next to The Galleria, a half mile from The Arboretum and Nature Center, and a 10 minute drive from our venue!</p>
-          </div>
-          <div class="hotel-item">
             <p class="hotel-name"><a href="https://maps.google.com/?q=DoubleTree+by+Hilton+Hotel+Houston+Greenway+Plaza" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">DoubleTree by Hilton Hotel Houston, Greenway Plaza</a></p>
             <p class="hotel-text">This comfortable hotel boasts spacious rooms with panoramic views of Houston's skyline and is located near Rice Village, the River Oaks District, and a 10 minute drive from our venue!</p>
           </div>
           <div class="hotel-item">
             <p class="hotel-name"><a href="https://maps.google.com/?q=La+Colombe+d'Or+Hotel+Houston+TX" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">La Colombe d'Or Hotel</a></p>
             <p class="hotel-text">Set in a 1920s mansion, this boutique hotel is located in the heart of Montrose, within walking distance of cafes, shops and galleries, and a 10 minute drive from our venue!</p>
+          </div>
+          <div class="hotel-item">
+            <p class="hotel-name"><a href="https://maps.google.com/?q=Hyatt+Regency+Houston+Galleria" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">Hyatt Regency Houston/Galleria</a></p>
+            <p class="hotel-text">This modern hotel is located in Uptown Houston, just a few minutes’ walk from The Galleria and many nearby restaurants and shops.</p>
+          </div>
+          <div class="hotel-item">
+            <p class="hotel-name"><a href="https://maps.google.com/?q=Omni+Houston+Hotel+Four+Riverway+Houston+TX" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">Omni Houston Hotel</a></p>
+            <p class="hotel-text">Surrounded by beautiful greenery near Memorial Park, this hotel features two outdoor pools and a spa, and is a short drive from our venue!</p>
+          </div>
+          <div class="hotel-item">
+            <p class="hotel-name"><a href="https://maps.google.com/?q=The+Royal+Sonesta+Houston+Galleria" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">The Royal Sonesta Houston Galleria</a></p>
+            <p class="hotel-text">This lovely hotel offers spacious rooms and suites, on-site dining, and a convenient location near the River Oaks District and The Galleria.</p>
           </div>
         </div>
       </div>
@@ -331,6 +357,41 @@
         <div class="things-card-content">
           <h3 class="things-card-title">Bayou Bend Collection and Gardens</h3>
           <p class="things-card-text">Explore our venue’s sister house and stroll the beautiful museum & gardens where we took our photos!</p>
+        </div>
+      </a>
+      <a class="things-card" href="https://maps.google.com/?q=The+Menil+Collection+Houston+TX" target="_blank" rel="noopener">
+        <div class="things-card-img"></div>
+        <div class="things-card-content">
+          <h3 class="things-card-title">The Menil Collection</h3>
+          <p class="things-card-text">A beautiful (and always free!) art museum tucked away in the heart of Montrose, with <em>Terry Winters: Vitalized Geometry</em> on view during our wedding weekend. Make an afternoon of it with a visit to the Rothko Chapel and lunch at Chrôma, all within walking distance of one another!</p>
+        </div>
+      </a>
+      <a class="things-card" href="https://maps.google.com/?q=Museum+of+Fine+Arts+Houston+TX" target="_blank" rel="noopener">
+        <div class="things-card-img"></div>
+        <div class="things-card-content">
+          <h3 class="things-card-title">The Museum of Fine Arts, Houston</h3>
+          <p class="things-card-text">Explore an incredible collection of art from around the world, including the extensive Hossein Afshar Collection of Persian paintings, ceramics, textiles, and historical artifacts. Special exhibitions include <em>Artist’s Touch/Healing Impulse</em> and <em>From Persia to Paisley</em>. And did we mention general admission is free on Thursdays?</p>
+        </div>
+      </a>
+      <a class="things-card" href="https://maps.google.com/?q=Rice+University+Houston+TX" target="_blank" rel="noopener">
+        <div class="things-card-img"></div>
+        <div class="things-card-content">
+          <h3 class="things-card-title">Rice University &amp; Rice Village</h3>
+          <p class="things-card-text">Take a stroll through Rice University’s beautiful oak-lined campus and historic courtyards, then head over to Rice Village, an outdoor shopping district with familiar name-brand stores, cafés, and plenty of lunch spots!</p>
+        </div>
+      </a>
+      <a class="things-card" href="https://maps.google.com/?q=The+Commons+Hermann+Park+Houston+TX" target="_blank" rel="noopener">
+        <div class="things-card-img"></div>
+        <div class="things-card-content">
+          <h3 class="things-card-title">The Commons at Hermann Park</h3>
+          <p class="things-card-text">For those traveling with little ones, this wonderful playground in Hermann Park features a space-themed adventure area with a giant rocket ship slide, climbing structures, and plenty of room to run around!</p>
+        </div>
+      </a>
+      <a class="things-card" href="https://maps.google.com/?q=Old+Town+Spring+TX" target="_blank" rel="noopener">
+        <div class="things-card-img"></div>
+        <div class="things-card-content">
+          <h3 class="things-card-title">Old Town Spring</h3>
+          <p class="things-card-text">If you have a little extra time in Houston, take a drive out to this charming historic town just north of the city. Spend an afternoon exploring its antique shops, little boutiques, historic cottages, and local restaurants for a taste of small-town Texas!</p>
         </div>
       </a>
     </div>
