@@ -67,11 +67,12 @@
     .stay-body { }
     .stay-label {
       font-family: var(--sans);
-      font-size: 12px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
+      font-size: 17px;
+      line-height: 1.75;
+      letter-spacing: 0.3px;
       color: var(--text-light);
-      margin-bottom: 24px;
+      margin-bottom: 32px;
+      max-width: 520px;
     }
     .stay-heading {
       font-family: var(--serif);
@@ -106,7 +107,7 @@
     }
     .hotel-text {
       font-size: 16px;
-      line-height: 1.9;
+      line-height: 1.8;
       color: var(--text-light);
       margin-top: 8px;
       padding-left: 18px;
@@ -155,10 +156,13 @@
     .things-card {
       flex: 0 0 calc((100% - 4px) / 3);
       position: relative;
-      aspect-ratio: 3 / 4;
+      aspect-ratio: 2 / 3;
       overflow: hidden;
       background: var(--green);
-      display: block;
+      /* Text sits in normal flow at the bottom; card grows if text needs more room */
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
       cursor: pointer;
       text-decoration: none;
     }
@@ -175,29 +179,40 @@
     .things-card:nth-child(2) .things-card-img { background-image: url('images/river-oaks-district.jpg'); }
     .things-card:nth-child(3) .things-card-img { background-image: url('images/bayou-bend-collection.jpg'); filter: brightness(0.6); }
     .things-card:nth-child(4) .things-card-img { background-image: url('images/menil-collection.webp'); }
-    .things-card:nth-child(5) .things-card-img { background-image: url('images/mfa-houston.webp'); filter: brightness(0.6); }
-    .things-card:nth-child(6) .things-card-img { background-image: url('images/rice-university.jpg'); }
-    .things-card:nth-child(7) .things-card-img { background-image: url('images/hermann-park-commons.jpg'); background-position: center 30%; }
-    .things-card:nth-child(8) .things-card-img { background-image: url('images/old-town-spring.jpg'); }
+    /* Watermark sits at the painting's bottom edge — anchor near the top so it's cropped out */
+    .things-card:nth-child(5) .things-card-img { background-image: url('images/mfa-persian-painting.webp'); background-size: 130% auto; background-position: center 8%; }
+    .things-card:nth-child(6) .things-card-img { background-image: url('images/rice-university.webp'); background-position: center 30%; }
+    .things-card:nth-child(7) .things-card-img { background-image: url('images/hermann-park-commons.webp'); background-position: 40% center; }
+    .things-card:nth-child(8) .things-card-img { background-image: url('images/old-town-spring.webp'); }
+    .things-card:nth-child(9) .things-card-img { background-image: url('images/galveston.png'); }
     .things-card-content {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      padding: 36px 28px;
+      position: relative;
+      padding: 120px 28px 32px;
       color: #fff;
-      background: linear-gradient(to top, rgba(0,0,0,0.55) 0%, transparent 100%);
+      /* Solid-enough scrim behind the text so it stays legible over any photo */
+      background: linear-gradient(to top,
+        rgba(20, 18, 15, 0.88) 0%,
+        rgba(20, 18, 15, 0.78) 45%,
+        rgba(20, 18, 15, 0.45) 75%,
+        transparent 100%);
     }
     .things-card-title {
       font-family: var(--serif);
-      font-size: 22px;
-      font-weight: 300;
-      margin-bottom: 8px;
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 1.25;
+      margin-bottom: 10px;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
     }
     .things-card-text {
       font-size: 16px;
-      line-height: 1.75;
-      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.94);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+    }
+    .things-card:focus-visible {
+      outline: 2px solid var(--green);
+      outline-offset: 3px;
     }
 
     /* ── VENUE MAP CTA ──────────────────────────────── */
@@ -238,16 +253,10 @@
       .things-card {
         flex-basis: 100%;
         aspect-ratio: auto;
-        min-height: 260px;
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-end;
+        min-height: 440px;
       }
-      .things-card-content {
-        position: relative;
-        padding-top: 80px;
-        background: linear-gradient(to top, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.4) 70%, transparent 100%);
-      }
+      .things-card-content { padding: 150px 22px 26px; }
+      .things-card-title { font-size: 22px; }
       .venue-cta { padding: 64px 24px; }
     }
   </style>
@@ -392,6 +401,13 @@
         <div class="things-card-content">
           <h3 class="things-card-title">Old Town Spring</h3>
           <p class="things-card-text">If you have a little extra time in Houston, take a drive out to this charming historic town just north of the city. Spend an afternoon exploring its antique shops, little boutiques, historic cottages, and local restaurants for a taste of small-town Texas!</p>
+        </div>
+      </a>
+      <a class="things-card" href="https://maps.google.com/?q=Galveston+Island+TX" target="_blank" rel="noopener">
+        <div class="things-card-img"></div>
+        <div class="things-card-content">
+          <h3 class="things-card-title">Galveston Island</h3>
+          <p class="things-card-text">If you have an extra day to spend in Houston, take a drive down to Galveston! Enjoy some time at the beach, explore the historic downtown and its lovely shops, and treat yourself to some fresh Gulf shrimp!</p>
         </div>
       </a>
     </div>
