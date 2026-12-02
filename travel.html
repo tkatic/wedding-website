@@ -116,6 +116,8 @@
       width: 100%;
       aspect-ratio: 3 / 4;
       object-fit: cover;
+      /* Line up with the hotel list rather than the whole column (heading included) */
+      align-self: end;
     }
 
     /* ── THINGS TO DO ───────────────────────────────── */
@@ -176,7 +178,7 @@
     }
     .things-card:hover .things-card-img { transform: scale(1.04); }
     .things-card:nth-child(1) .things-card-img { background-image: url('images/houston-zoo.jpg'); }
-    .things-card:nth-child(2) .things-card-img { background-image: url('images/river-oaks-district.jpg'); }
+    .things-card:nth-child(2) .things-card-img { background-image: url('images/river-oaks-district.webp'); }
     .things-card:nth-child(3) .things-card-img { background-image: url('images/bayou-bend-collection.jpg'); filter: brightness(0.6); }
     .things-card:nth-child(4) .things-card-img { background-image: url('images/menil-collection.webp'); }
     /* Watermark sits at the painting's bottom edge — anchor near the top so it's cropped out */
@@ -244,8 +246,176 @@
       margin-bottom: 40px;
     }
 
+    /* ── WHERE TO EAT ───────────────────────────────── */
+    .food {
+      background: var(--cream);
+      padding: 110px 48px;
+    }
+    .food-header {
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .food-label {
+      font-family: var(--sans);
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 14px;
+    }
+    .food-heading {
+      font-family: var(--serif);
+      font-size: clamp(30px, 4vw, 52px);
+      font-weight: 300;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+    .food-script {
+      font-family: var(--script);
+      font-size: clamp(32px, 4.5vw, 54px);
+      display: block;
+      color: var(--text-light);
+      margin-bottom: 28px;
+    }
+    .food-intro {
+      font-size: 17px;
+      line-height: 1.8;
+      color: var(--text-light);
+    }
+    .food-category {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding-top: 88px;
+    }
+    .food-category-title {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-family: var(--serif);
+      font-size: clamp(26px, 3vw, 36px);
+      font-weight: 400;
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .food-category-title::before,
+    .food-category-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(44, 41, 37, 0.2);
+    }
+    .food-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 64px 48px;
+    }
+    .food-card {
+      flex: 0 0 calc(50% - 24px);
+      display: flex;
+      flex-direction: column;
+    }
+    .food-img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      margin-bottom: 26px;
+    }
+    .food-cuisine {
+      font-family: var(--sans);
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--green);
+      text-align: center;
+      margin-bottom: 6px;
+    }
+    .food-name {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 400;
+      line-height: 1.2;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .food-name a {
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s ease;
+    }
+    .food-name a:hover,
+    .food-name a:focus-visible { border-bottom-color: var(--text); }
+    .food-desc {
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--text-light);
+    }
+    .food-order {
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(44, 41, 37, 0.18);
+    }
+    .food-order-label {
+      font-family: var(--sans);
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 10px;
+    }
+    .food-order-note {
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--text-light);
+      margin-bottom: 8px;
+    }
+    .food-order ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .food-order li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 16px;
+      line-height: 1.85;
+      color: var(--text);
+    }
+    .food-order li::before {
+      content: '·';
+      position: absolute;
+      left: 2px;
+      color: var(--green);
+      font-weight: 600;
+    }
+    .food-signoff {
+      text-align: center;
+      padding-top: 96px;
+    }
+    .food-signoff-script {
+      font-family: var(--script);
+      font-size: clamp(38px, 5vw, 56px);
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+    .food-signoff-text {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 22px;
+      color: var(--text-light);
+    }
+
     /* ── RESPONSIVE ──────────────────────────────────── */
     @media (max-width: 900px) {
+      .food { padding: 80px 24px; }
+      .food-category { padding-top: 64px; }
+      .food-category-title { gap: 16px; margin-bottom: 36px; }
+      .food-grid { gap: 56px; }
+      .food-card { flex-basis: 100%; }
+      .food-name { font-size: 26px; }
       .where-to-stay { padding: 80px 24px; }
       .where-to-stay .container { grid-template-columns: 1fr; gap: 40px; }
       .stay-img { display: none; }
@@ -410,6 +580,220 @@
           <p class="things-card-text">If you have an extra day to spend in Houston, take a drive down to Galveston! Enjoy some time at the beach, explore the historic downtown and its lovely shops, and treat yourself to some fresh Gulf shrimp!</p>
         </div>
       </a>
+    </div>
+  </section>
+
+  <!-- WHERE TO EAT -->
+  <section class="food" id="where-to-eat">
+    <div class="food-header">
+      <p class="food-label">Where to Eat</p>
+      <h2 class="food-heading">Houston has the best food,</h2>
+      <span class="food-script">here's where to eat!</span>
+      <p class="food-intro">Tristan and Arta take their food recommendations very seriously. After years of extensive (and very enjoyable) research, we have narrowed down a list of our absolute favorite spots in Houston, complete with exactly what we think you should order. Come hungry!</p>
+    </div>
+
+    <!-- Coffee, Breakfast & Brunch -->
+    <div class="food-category">
+      <h3 class="food-category-title">Coffee, Breakfast &amp; Brunch</h3>
+      <div class="food-grid">
+        <article class="food-card">
+          <img class="food-img" src="images/food/brasil.webp" alt="Ivy-covered entrance of Brasil café in Montrose" loading="lazy" />
+          <h4 class="food-name"><a href="https://maps.google.com/?q=Brasil+2604+Dunlavy+St+Houston+TX" target="_blank" rel="noopener">Brasil</a></h4>
+          <p class="food-desc">Arta’s favorite spot in Montrose! Grab a coffee and a pastry and enjoy a slow morning on their beautiful backyard patio.</p>
+          <div class="food-order">
+            <p class="food-order-label">What to order</p>
+            <ul>
+              <li>Pain au chocolat</li>
+              <li>Seasonal latte</li>
+            </ul>
+          </div>
+        </article>
+        <article class="food-card">
+          <img class="food-img" src="images/food/tiny-boxwoods.webp" style="object-position: center 75%;" alt="Breakfast on a garden patio table at Tiny Boxwoods" loading="lazy" />
+          <h4 class="food-name"><a href="https://maps.google.com/?q=Tiny+Boxwoods+Houston+TX" target="_blank" rel="noopener">Tiny Boxwoods</a></h4>
+          <p class="food-desc">Spend a beautiful spring morning in the courtyard of this lovely restaurant nestled beside a garden nursery.</p>
+          <div class="food-order">
+            <p class="food-order-label">What to order</p>
+            <ul>
+              <li>Lucky Burger</li>
+              <li>Their famous chocolate chip cookie</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- Casual Bites & Lunch Spots -->
+    <div class="food-category">
+      <h3 class="food-category-title">Casual Bites &amp; Lunch Spots</h3>
+      <div class="food-grid">
+        <article class="food-card">
+          <img class="food-img" src="images/food/la-guadalupana.webp" alt="Huevos rancheros, enchiladas, tortillas and coffee at La Guadalupana" loading="lazy" />
+          <h4 class="food-name"><a href="https://maps.google.com/?q=La+Guadalupana+Bakery+Cafe+Houston+TX" target="_blank" rel="noopener">La Guadalupana Bakery &amp; Café</a></h4>
+          <p class="food-desc">This small, family-run Mexican café in Montrose was even visited by Anthony Bourdain during the filming of his Houston episode of <em>Parts Unknown</em>. Make sure to get there early, as they close at 2 PM.</p>
+          <div class="food-order">
+            <p class="food-order-label">What to order</p>
+            <ul>
+              <li>Steak burrito</li>
+              <li>Homemade flan</li>
+              <li>Café de olla (Mexican cinnamon coffee)</li>
+            </ul>
+          </div>
+        </article>
+        <article class="food-card">
+          <img class="food-img" src="images/food/tiny-champions.webp" alt="Pizzas, pasta and cocktails on a table at Tiny Champions" loading="lazy" />
+          <h4 class="food-name"><a href="https://maps.google.com/?q=Tiny+Champions+Houston+TX" target="_blank" rel="noopener">Tiny Champions</a></h4>
+          <p class="food-desc">If you are in the mood for really good pizza, look no further than this spot in Houston’s East End.</p>
+          <div class="food-order">
+            <p class="food-order-label">What to order</p>
+            <ul>
+              <li>Roasted broccolini</li>
+              <li>Pepperoni pizza</li>
+              <li>Seasonal greens pizza</li>
+            </ul>
+          </div>
+        </article>
+        <article class="food-card">
+          <img class="food-img" src="images/food/cotto-e-crudo.webp" alt="Panuozzo sandwiches, flatbreads and pasta at Cotto e Crudo" loading="lazy" />
+          <h4 class="food-name"><a href="https://maps.google.com/?q=Cotto+e+Crudo+Enoteca+Houston+TX" target="_blank" rel="noopener">Cotto e Crudo Enoteca</a></h4>
+          <p class="food-desc">Grab a table outside, enjoy a delicious panuozzo (Italian sandwich), and finish off your lunch with something sweet before strolling around the nearby River Oaks District.</p>
+          <div class="food-order">
+            <p class="food-order-label">What to order</p>
+            <ul>
+              <li>Pollo Milanese Panuozzo</li>
+              <li>Crudo Panuozzo</li>
+              <li>Chocolate croissant</li>
+            </ul>
+          </div>
+        </article>
+        <article class="food-card">
+          <img class="food-img" src="images/food/mias-table.webp" alt="Patty melt and fries at Mia’s Table" loading="lazy" />
+          <h4 class="food-name"><a href="https://maps.google.com/?q=Mia%27s+Table+Houston+TX" target="_blank" rel="noopener">Mia’s Table</a></h4>
+          <p class="food-desc">For a taste of Texas’s famous patty melt, skip Whataburger and head here instead! This casual Texan restaurant is particularly great for families with kids, with ice cream for the little ones.</p>
+          <div class="food-order">
+            <p class="food-order-label">What to order</p>
+            <ul>
+              <li>Patty melt</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- When in Texas, BBQ! -->
+    <div class="food-category">
+      <h3 class="food-category-title">When in Texas, BBQ!</h3>
+      <div class="food-grid">
+        <article class="food-card">
+          <img class="food-img" src="images/food/pit-room.webp" alt="Tray of tacos, sides and pie at The Pit Room" loading="lazy" />
+          <h4 class="food-name"><a href="https://maps.google.com/?q=The+Pit+Room+Houston+TX" target="_blank" rel="noopener">The Pit Room</a></h4>
+          <p class="food-desc">You simply cannot come to Houston and leave without trying Texas barbecue! Head over to The Pit Room in Montrose for what we consider the best BBQ in the city.</p>
+          <div class="food-order">
+            <p class="food-order-label">What to order</p>
+            <ul>
+              <li>Brisket taco</li>
+              <li>Sausage</li>
+            </ul>
+          </div>
+        </article>
+        <article class="food-card">
+          <img class="food-img" src="images/food/corkscrew-bbq.webp" alt="Tray of brisket, pork, sausage and sides at CorkScrew BBQ" loading="lazy" />
+          <h4 class="food-name"><a href="https://maps.google.com/?q=CorkScrew+BBQ+Spring+TX" target="_blank" rel="noopener">CorkScrew BBQ</a></h4>
+          <p class="food-desc">If you have a little extra time, venture out to Old Town Spring for our favorite Michelin-starred BBQ spot. Make an afternoon of it and explore the historic town afterward. We recommend getting there early, as they can sell out.</p>
+          <div class="food-order">
+            <p class="food-order-label">What to order</p>
+            <ul>
+              <li>Pulled pork</li>
+              <li>Brisket</li>
+              <li>Three-cheese mac</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- Houston is the most diverse food city -->
+    <div class="food-category">
+      <h3 class="food-category-title">Houston is the most diverse food city</h3>
+      <div class="food-grid">
+        <article class="food-card">
+          <img class="food-img" src="images/food/hugos.webp" alt="Plated regional Mexican dish at Hugo’s" loading="lazy" />
+          <p class="food-cuisine">Mexican</p>
+          <h4 class="food-name"><a href="https://maps.google.com/?q=Hugo%27s+Houston+TX" target="_blank" rel="noopener">Hugo’s</a></h4>
+          <p class="food-desc">For an upscale take on authentic regional Mexican cuisine, visit this beautiful Montrose restaurant by James Beard Award-winning chef Hugo Ortega.</p>
+          <div class="food-order">
+            <p class="food-order-label">What to order</p>
+            <ul>
+              <li>Carne Brava</li>
+              <li>Pato</li>
+              <li>Churros Rellenos</li>
+            </ul>
+          </div>
+        </article>
+        <article class="food-card">
+          <img class="food-img" src="images/food/chopnblok.webp" alt="West African bowls, shrimp and plantain chips at ChòpnBlọk" loading="lazy" />
+          <p class="food-cuisine">West African</p>
+          <h4 class="food-name"><a href="https://maps.google.com/?q=ChopnBlok+Houston+TX" target="_blank" rel="noopener">ChòpnBlọk</a></h4>
+          <p class="food-desc">This West African restaurant is an absolute Houston staple and one of our personal favorites.</p>
+          <div class="food-order">
+            <p class="food-order-label">What to order</p>
+            <p class="food-order-note">The Golden Bowl, Tristan and Arta’s favorite, with a special twist courtesy of our Maid of Honor, Mahshad:</p>
+            <ul>
+              <li>Liberian rice &amp; greens</li>
+              <li>Motherland Curry</li>
+              <li>Ikoyi shrimp</li>
+            </ul>
+          </div>
+        </article>
+        <article class="food-card">
+          <img class="food-img" src="images/food/rumis-kitchen.webp" alt="Persian dishes including kabob, rice and short rib at Rumi’s Kitchen" loading="lazy" />
+          <p class="food-cuisine">Persian</p>
+          <h4 class="food-name"><a href="https://maps.google.com/?q=Rumi%27s+Kitchen+Houston+TX" target="_blank" rel="noopener">Rumi’s Kitchen</a></h4>
+          <p class="food-desc">You will already get a taste of Rumi’s Kitchen at our wedding, but we highly recommend stopping by for their weekend brunch!</p>
+          <div class="food-order">
+            <p class="food-order-label">What to order</p>
+            <ul>
+              <li>Turkish eggs</li>
+              <li>Shakshuka</li>
+              <li>Olovieh toast</li>
+            </ul>
+          </div>
+        </article>
+        <article class="food-card">
+          <img class="food-img" src="images/food/uchi.png" alt="A hot dish in a dark bowl at Uchi" loading="lazy" />
+          <p class="food-cuisine">Japanese</p>
+          <h4 class="food-name"><a href="https://maps.google.com/?q=Uchi+Houston+TX" target="_blank" rel="noopener">Uchi</a></h4>
+          <p class="food-desc">Tristan’s favorite restaurant since childhood, Uchi offers incredible sushi alongside an equally impressive selection of hot dishes.</p>
+          <div class="food-order">
+            <p class="food-order-label">What to order</p>
+            <ul>
+              <li>Walu Walu</li>
+              <li>Wagyu Hot Rock</li>
+              <li>Brussels sprouts</li>
+            </ul>
+          </div>
+        </article>
+        <article class="food-card">
+          <img class="food-img" src="images/food/cafe-rabelais.webp" alt="Dining room lined with wine bottles at Café Rabelais" loading="lazy" />
+          <p class="food-cuisine">French</p>
+          <h4 class="food-name"><a href="https://maps.google.com/?q=Cafe+Rabelais+Houston+TX" target="_blank" rel="noopener">Café Rabelais</a></h4>
+          <p class="food-desc">A lovely little French bistro in the heart of Rice Village, perfect for a leisurely lunch followed by some shopping or a stroll around Rice University.</p>
+          <div class="food-order">
+            <p class="food-order-label">What to order</p>
+            <ul>
+              <li>Le Suprême sandwich</li>
+              <li>Le Steak au Poivre sandwich</li>
+              <li>Seasonal tart</li>
+              <li>Profiteroles</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="food-signoff">
+      <p class="food-signoff-script">Happy eating!</p>
+      <p class="food-signoff-text">With love, Tristan &amp; Arta</p>
     </div>
   </section>
 
